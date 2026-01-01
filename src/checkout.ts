@@ -6,7 +6,7 @@ export function isValidPromo(code: string) {
 }
 
 export function checkoutTotal(subtotalInCents: number, promoApplied: boolean) {
-  return promoApplied ? subtotalInCents + promoDiscount : subtotalInCents;
+  return promoApplied ? subtotalInCents - promoDiscount : subtotalInCents;
 }
 
 export function formatPrice(cents: number) {
