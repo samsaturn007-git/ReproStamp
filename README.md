@@ -2,6 +2,8 @@
 
 ReproStamp compares two Git commits against the same independently maintained browser tests. The local CLI reproduces a bug on the base commit, verifies the candidate, and checks for regressions in Chromium, Firefox, and WebKit. Each comparison produces a Verification Receipt you can share, check offline, and replay.
 
+[Explore the read-only checkout demo and download its verified receipt](docs/demo/README.md).
+
 ## Local setup
 
 Use Git, Python 3.12+, Node.js 22.12+ with npm, and a running local Docker engine for Linux containers. Run these commands from the repository root.
