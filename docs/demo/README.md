@@ -2,10 +2,10 @@
 
 The `SAVE10` promo should take $10 off a $100 order. The original checkout added $10 instead. ReproStamp ran the same checkout tests against the baseline and the fix in Chromium, Firefox, and WebKit.
 
-| Checkout | Baseline | Candidate |
+| Code | Base | Fix |
 | --- | ---: | ---: |
-| With `SAVE10` | $110.00 | $90.00 |
-| Without a promo | $100.00 | $100.00 |
+| `SAVE10` | $110.00 | $90.00 |
+| None | $100.00 | $100.00 |
 
 **Execution state** Completed · **Verification verdict** `VERIFIED`
 
@@ -20,34 +20,34 @@ The discount assertion failed in all six baseline attempts and passed in all six
 
 ## All 12 browser attempts
 
-Each browser ran two attempts on each commit. The browser builds below were recorded inside the pinned `linux/arm64` runner.
+Each browser ran two attempts on the base commit and two on the fix. **Promo** checks the total with `SAVE10`. **Regular** checks the full price without a code. These builds ran in the pinned `linux/arm64` runner.
 
 ### Chromium `159.0.8154.6`
 
-| Attempt | Discount | Full price |
+| Run | Promo | Regular |
 | --- | --- | --- |
-| Baseline 1 | Failed | Passed |
-| Baseline 2 | Failed | Passed |
-| Candidate 1 | Passed | Passed |
-| Candidate 2 | Passed | Passed |
+| Base 1 | Failed | Passed |
+| Base 2 | Failed | Passed |
+| Fix 1 | Passed | Passed |
+| Fix 2 | Passed | Passed |
 
 ### Firefox `159.0`
 
-| Attempt | Discount | Full price |
+| Run | Promo | Regular |
 | --- | --- | --- |
-| Baseline 1 | Failed | Passed |
-| Baseline 2 | Failed | Passed |
-| Candidate 1 | Passed | Passed |
-| Candidate 2 | Passed | Passed |
+| Base 1 | Failed | Passed |
+| Base 2 | Failed | Passed |
+| Fix 1 | Passed | Passed |
+| Fix 2 | Passed | Passed |
 
 ### WebKit `27.2`
 
-| Attempt | Discount | Full price |
+| Run | Promo | Regular |
 | --- | --- | --- |
-| Baseline 1 | Failed | Passed |
-| Baseline 2 | Failed | Passed |
-| Candidate 1 | Passed | Passed |
-| Candidate 2 | Passed | Passed |
+| Base 1 | Failed | Passed |
+| Base 2 | Failed | Passed |
+| Fix 1 | Passed | Passed |
+| Fix 2 | Passed | Passed |
 
 ## Inspect the baseline failure
 
