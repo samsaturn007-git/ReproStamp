@@ -2,10 +2,8 @@
 
 The `SAVE10` promo should take $10 off a $100 order. The original checkout added $10 instead. ReproStamp ran the same checkout tests against the baseline and the fix in Chromium, Firefox, and WebKit.
 
-| Code | Base | Fix |
-| --- | ---: | ---: |
-| `SAVE10` | $110.00 | $90.00 |
-| None | $100.00 | $100.00 |
+- With `SAVE10`, the baseline charged **$110.00** and the fix charged **$90.00**.
+- Without a promo, both charged **$100.00**.
 
 **Execution state** Completed · **Verification verdict** `VERIFIED`
 
