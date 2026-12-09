@@ -1,0 +1,40 @@
+name: Verify published checkout receipts
+
+on:
+  push:
+    tags: ['prd14-checkout-evidence-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify-receipts:
+    if: github.repository == 'samsaturn007-git/ReproStamp' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12.16'
+      - name: Verify the approved receipt ZIPs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install --constraint requirements/hosted-release.lock .
+          python scripts/verify_demo_evidence.py | tee "$RUNNER_TEMP/checkout-checks.json"
+      - name: Publish receipt-backed statuses on the tested fixture commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r '.[] | [.sha, .state, .anchor, .description] | @tsv' "$RUNNER_TEMP/checkout-checks.json" |
+            while IFS=$'\t' read -r sha state anchor description; do
+              test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$sha" --jq .sha)" = "$sha"
+              gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
+                -f context='ReproStamp / checkout receipt' -f state="$state" -f description="$description" \
+                -f target_url="https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs/demo/github-evidence.md#$anchor"
+            done

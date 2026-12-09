@@ -11,6 +11,8 @@ The discount assertion failed in all six baseline attempts and passed in all six
 
 [Download the verified receipt ZIP](https://raw.githubusercontent.com/samsaturn007-git/ReproStamp/f318f09789796f00893a03bdad4b31dcb3ca6fa9/docs/demo/checkout-receipt.zip)
 
+[Follow the GitHub pull requests and receipt-backed statuses](github-evidence.md).
+
 - **Run ID** `04d96240627054a8913b489cac606c4a`
 - **Baseline commit** `d3e8d0413daf4064085e7713206c3fa937d95b15`
 - **Candidate commit** `51a49a82f83c56b84547a01ba80d883abb5f0943`
@@ -77,4 +79,4 @@ replay_out=".reprostamp/results/demo-replay-$(date +%Y%m%d-%H%M%S)"
 .venv/bin/reprostamp diff-receipts "$receipt" "$replay_out/receipt.zip"
 ```
 
-On a different runner platform, you can still verify this receipt offline and run a fresh checkout comparison using the project’s local CLI instructions.
+The [Linux AMD64 sample](github-evidence.md#linux-amd64-replay-sample) covers the same fixture commits for replay on a matching AMD64 runner.
