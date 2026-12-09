@@ -15,7 +15,7 @@ Use Git, Python 3.12+, Node.js 22.12+ with npm, and a running local Docker engin
 
 Setup installs `reprostamp` in `.venv` and checks that all three engines can load a loopback page in the pinned Playwright image. The fixture script creates the same two Git commits on each run and prewarms the npm cache for the app and harness inside the pinned Linux image. Provisioning can download public packages and the image. Comparisons use the local cache and loopback-only networking. [Playwright Docker documentation](https://playwright.dev/docs/docker) · [Docker none network driver](https://docs.docker.com/engine/network/drivers/none/)
 
-For the hosted demo, use the [release handoff](docs/HOSTED_RELEASE.md) to identify the tested revision and install it on Linux AMD64.
+For a ready-to-run owner dashboard, prepare and launch the [verified local release](docs/LOCAL_RELEASE.md) on this machine. It uses the exact revision validated in [release CI](docs/HOSTED_RELEASE.md).
 
 ## Verify the checkout fix
 
@@ -89,6 +89,17 @@ Provision both fixtures first. The checks cover runner cleanup, the browser matr
 
 ## Run the local dashboard
 
+From a Git checkout with the release tag, install and start the production dashboard with the local launcher.
+
+```sh
+python3 scripts/local_release.py prepare
+python3 scripts/local_release.py serve
+```
+
+Open [the private dashboard](http://127.0.0.1:3100), sign in with the generated owner password, and select **New run**. The launcher prints the password file path. Press **Ctrl+C** to stop the stack and preserve its data. [Local release and backup guide](docs/LOCAL_RELEASE.md)
+
+### Run the development dashboard
+
 After [local setup](#local-setup), install the dashboard and start the pinned PostgreSQL service with Docker Compose.
 
 ```sh
@@ -125,7 +136,7 @@ The exit check starts an isolated PostgreSQL database, API, worker, and dashboar
 
 ## Run the GitHub pilot
 
-Use one private, developer-owned repository with a local checkout and an owner-managed profile. Set `REPROSTAMP_REGISTRY` for the GitHub process and dashboard API to the registry that contains the approved checkout. Keep the independent harness, profile, npm cache, and App keys outside the application. Apply the schema with `.venv/bin/python -m reprostamp.control migrate` and start the dashboard and worker as above. The existing worker executes pilot and dashboard runs through the same queue.
+Use one private, developer-owned repository with a local checkout and an owner-managed profile. Set `REPROSTAMP_REGISTRY` for the GitHub process and dashboard API to the registry that contains the approved checkout. Keep the independent harness, profile, npm cache, and App keys outside the application. Apply the schema with `.venv/bin/python -m reprostamp.control migrate` and start the [development dashboard and worker](#run-the-development-dashboard). The existing worker executes pilot and dashboard runs through the same queue.
 
 Register a private GitHub App with **Contents** and **Pull requests** set to read, **Checks** set to read and write, and the **Pull request** event selected. Configure the webhook URL as an HTTPS endpoint ending in `/github/webhook`, enable TLS verification, and install the App only on the approved repository. Store the webhook secret and App PEM in owner-only files. [GitHub App registration](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
 

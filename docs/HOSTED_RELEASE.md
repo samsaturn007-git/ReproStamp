@@ -1,6 +1,6 @@
-# Hosted demo release handoff
+# Verified release handoff
 
-Deploy `9d901abc608496284590b2caf63d5d98c7d8f0b6`, the commit named by the annotated `hosted-demo-rc.1` tag. Both Linux AMD64 workflows passed on that exact commit. [Release tag](https://github.com/samsaturn007-git/ReproStamp/tree/hosted-demo-rc.1) · [Hosted release checks](https://github.com/samsaturn007-git/ReproStamp/actions/runs/45440477070) · [Starter checks](https://github.com/samsaturn007-git/ReproStamp/actions/runs/45440476886) · [PRD-11 release record](IMPLEMENTATION_STATUS.md#prd-11)
+The annotated `hosted-demo-rc.1` tag identifies `9d901abc608496284590b2caf63d5d98c7d8f0b6`. Both Linux AMD64 workflows passed on that exact commit. Use the local release launcher for day-to-day operation. The commands below reproduce the original CI environment. [Local release guide](LOCAL_RELEASE.md) · [Release tag](https://github.com/samsaturn007-git/ReproStamp/tree/hosted-demo-rc.1) · [Hosted release checks](https://github.com/samsaturn007-git/ReproStamp/actions/runs/45440477070) · [Starter checks](https://github.com/samsaturn007-git/ReproStamp/actions/runs/45440476886) · [PRD-11 release record](IMPLEMENTATION_STATUS.md#prd-11)
 
 ## Install the tested revision
 
@@ -41,4 +41,4 @@ node tools/runner-smoke/node_modules/@playwright/test/cli.js install --with-deps
 .venv/bin/python tests/prd09_exit_gate.py --cache .reprostamp/ci-starter-cache
 ```
 
-CI records the checkout SHA, dependency lock hashes, installed Python versions, and actual Docker image ID. The run artifacts contain the approved fixture receipts, dashboard recovery evidence, and deterministic starter results. [Hosted release workflow](../.github/workflows/hosted-release.yml) · [Starter workflow](../.github/workflows/starter.yml)
+The tagged CI runs recorded the checkout SHA, dependency lock hashes, installed Python versions, and Docker image ID. Their artifacts contain the fixture receipts, dashboard recovery evidence, and deterministic starter results. New browser validation runs locally using the commands above. [Archived release workflow](https://github.com/samsaturn007-git/ReproStamp/blob/9d901abc608496284590b2caf63d5d98c7d8f0b6/.github/workflows/hosted-release.yml) · [Archived starter workflow](https://github.com/samsaturn007-git/ReproStamp/blob/9d901abc608496284590b2caf63d5d98c7d8f0b6/.github/workflows/starter.yml)

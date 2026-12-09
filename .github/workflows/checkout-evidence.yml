@@ -12,6 +12,9 @@ jobs:
     if: github.repository == 'samsaturn007-git/ReproStamp' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     permissions:
       contents: read
       statuses: write
