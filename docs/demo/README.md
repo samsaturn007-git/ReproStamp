@@ -11,7 +11,7 @@ The `SAVE10` promo should take $10 off a $100 order. The original checkout added
 
 The discount assertion failed in all six baseline attempts and passed in all six candidate attempts. The full-price assertion passed in every attempt.
 
-[Download the verified receipt ZIP](checkout-receipt.zip?raw=true)
+[Download the verified receipt ZIP](https://raw.githubusercontent.com/samsaturn007-git/ReproStamp/f318f09789796f00893a03bdad4b31dcb3ca6fa9/docs/demo/checkout-receipt.zip)
 
 - **Run ID** `04d96240627054a8913b489cac606c4a`
 - **Baseline commit** `d3e8d0413daf4064085e7713206c3fa937d95b15`
