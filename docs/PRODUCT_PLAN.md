@@ -1,6 +1,6 @@
 # ReproStamp product plan
 
-Start with a local verifier that runs the same independently maintained browser test against two Git commits. A patch may come from any author. The dashboard, GitHub integration, and AI suggestions build on the verifier.
+ReproStamp runs the same independently maintained browser tests against two Git commits on the operator's machine. A patch may come from any author. The dashboard, GitHub integration, and AI suggestions build on the verifier. The public demo presents reviewed evidence and a local replay guide. Operators run browser suites locally. GitHub Actions verifies reviewed receipt bundles when the owner publishes an evidence tag.
 
 This plan and the numbered PRDs define the active build sequence. The [original PRD pack](reference/original_prd_pack/README.md) is retained for background and design details.
 
@@ -24,6 +24,12 @@ This plan and the numbered PRDs define the active build sequence. The [original 
 | [PRD-06 — Explain flakes and recurring failures](prds/PRD-06-flake-and-failure-analysis.md) | PRD-04. Can be built independently of PRD-05. |
 | [PRD-07 — Review visual and accessibility changes](prds/PRD-07-visual-accessibility-review.md) | PRD-04. |
 | [PRD-08 — Generate and validate an app starter](prds/PRD-08-verified-app-starter.md) | PRD-05. Optional extension that keeps the original prompt-to-app concept. |
+| [PRD-09 — Extend app generation and measure it](prds/PRD-09-bounded-app-generation-and-evaluation.md) | PRD-08. |
+| [PRD-10 — Compare workflow recovery](prds/PRD-10-workflow-recovery-comparison.md) | PRD-03. Optional platform research. |
+| [PRD-11 — Prepare the hosted demo release](prds/PRD-11-hosted-demo-release-baseline.md) | PRD-09 and PRD-10. Runs the PRD-02 and PRD-03 release gates. |
+| [PRD-12 — Run the verified release locally](prds/PRD-12-local-verifier-release.md) | PRD-11. |
+| [PRD-13 — Publish a read-only checkout walkthrough](prds/PRD-13-public-checkout-demo.md) | PRD-12. |
+| [PRD-14 — Verify the GitHub evidence walkthrough](prds/PRD-14-github-and-demo-launch.md) | PRD-13 and PRD-04. |
 
 ## Prior product research
 
