@@ -1,7 +1,7 @@
 import { build } from "esbuild";
 import { copyFile, mkdir, rm } from "node:fs/promises";
 
-// Start clean and publish only the browser entry point and reviewed sample files.
+// Start clean and publish only the browser entry point and its public assets.
 const out = "dist/pages";
 await rm(out, { recursive: true, force: true });
 await mkdir(out + "/explore", { recursive: true });
@@ -15,6 +15,7 @@ await build({
 });
 await copyFile("pages-site/index.html", out + "/index.html");
 await copyFile("public/reprostamp.svg", out + "/reprostamp.svg");
+await copyFile("../docs/images/social-preview.png", out + "/social-preview.png");
 for (const file of ["checkout-receipt.zip", "checkout-ineffective.zip", "checkout-amd64.zip"]) {
   await copyFile("../docs/demo/" + file, out + "/explore/" + file);
 }
