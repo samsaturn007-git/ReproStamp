@@ -16,6 +16,7 @@ await build({
 await copyFile("pages-site/index.html", out + "/index.html");
 await copyFile("public/reprostamp.svg", out + "/reprostamp.svg");
 await copyFile("../docs/images/social-preview.png", out + "/social-preview.png");
+await copyFile("../docs/images/social-preview.jpg", out + "/social-preview.jpg");
 for (const file of ["checkout-receipt.zip", "checkout-ineffective.zip", "checkout-amd64.zip"]) {
   await copyFile("../docs/demo/" + file, out + "/explore/" + file);
 }
