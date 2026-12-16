@@ -3,19 +3,31 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { chromium } = require("../tools/runner-smoke/node_modules/playwright");
 const { unzipSync, zipSync } = require("../dashboard/node_modules/fflate");
-const origin = process.argv[2] || "http://127.0.0.1:3217";
+const pages = process.argv[2] === "--pages";
+const url = pages ? process.argv[3] : (process.argv[2] || "http://127.0.0.1:3217") + "/explore";
 const sample = fs.readFileSync("docs/demo/checkout-receipt.zip");
 
 async function main() {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ permissions: ["clipboard-read", "clipboard-write"] });
-    page.setDefaultTimeout(6000);
+    page.setDefaultTimeout(pages ? 30000 : 6000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     const button = (name) => page.getByRole("button", { name, exact: true });
     const picker = page.getByLabel("Active receipt");
-    await page.goto(origin + "/explore");
+    const apiCalls = [];
+    page.on("request", (r) => {
+      if (new URL(r.url()).pathname.includes("/api/")) apiCalls.push(r.url());
+    });
+    const target = new URL(url);
+    if (pages) target.searchParams.set("run", "00000000-0000-0000-0000-000000000000");
+    assert.equal((await page.goto(target.href)).status(), 200);
+    if (pages) {
+      await page.getByRole("link", { name: "View on GitHub" }).waitFor();
+      assert.equal(await page.getByText("Run dashboard").count(), 0);
+      await page.locator(".brand img").evaluate((img) => img.decode());
+    }
     await page.getByText("Hashes match").waitFor();
     assert.equal(await page.locator(".pair").count(), 6);
     assert.equal(await page.locator(".result.passed").count(), 18);
@@ -122,6 +134,7 @@ async function main() {
     await button("Close local ZIP").click();
     assert.equal(await page.locator(".hero").count(), 0);
     assert.deepEqual(errors, []);
+    assert.deepEqual(apiCalls, []);
     console.log(
       "PASS matrix, screenshot, trace, comparison, drift, summary, private import, tamper checks and responsive views",
     );
