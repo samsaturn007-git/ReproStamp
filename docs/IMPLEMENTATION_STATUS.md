@@ -576,3 +576,9 @@ No outstanding Pages checks. The site displays recorded comparisons. New verific
 `npm --prefix dashboard run build:pages` passed and the output PNG matched `docs/images/social-preview.png` byte for byte. The [Pages deployment](https://github.com/samsaturn007-git/ReproStamp/actions/runs/49858815661) passed its receipt checks, dashboard type check and static build.
 
 `python3 .reprostamp/social/verify-pages.py` fetched the [deployed page](https://samsaturn007-git.github.io/ReproStamp/) and PNG with Facebook and Twitter crawler user agents. Both requests returned HTTP 200 for each crawler. Open Graph and large Twitter card metadata referenced the same public 1280 × 640 PNG, and its bytes matched the repository source. No deployment checks remain open. Third-party preview caches were outside this check.
+
+### WhatsApp preview retest
+
+`npm --prefix dashboard run build:pages` passed. The [Pages deployment](https://github.com/samsaturn007-git/ReproStamp/actions/runs/49862111610) published the same artwork as a 144,142-byte, 1280 × 640 JPEG at a fresh URL. The repository's social preview setting also received the JPEG. HTTP checks with WhatsApp and Facebook crawler user agents found the Open Graph image on both exact page URLs. Both advertised image URLs returned HTTP 200 with `image/jpeg` and matched the committed JPEG byte for byte.
+
+Retested both exact links in unsent WhatsApp Web self-chat drafts. Both produced cards with the expected title, description, and domain. The actual thumbnail was unavailable for visual confirmation. That check remains open. Both drafts were cleared.
