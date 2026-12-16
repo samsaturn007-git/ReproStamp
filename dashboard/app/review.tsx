@@ -168,6 +168,7 @@ export function RunReview({ id, registry, csrf, onUpdate, onReplay }: {
           <p className="muted">Run <code>{run.id.slice(0, 8)}</code> · {when(run.created_at)}</p>
         </div>
         <div className="actions">
+          {download && !run.replay && <a className="outline" href={`/explore?run=${encodeURIComponent(id)}`}>Explore receipt</a>}
           {download && <a className="primary" href={`${runUrl(id)}/receipt`}>Download receipt</a>}
           {["queued", "running"].includes(run.state) && <button className="outline" disabled={cancelling} onClick={cancel}>Cancel run</button>}
         </div>

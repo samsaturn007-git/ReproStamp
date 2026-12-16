@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>ReproStamp</title>
+  <defs>
+    <mask id="paper" fill="black">
+      <rect x="2" y="2" width="60" height="60" rx="4" fill="white"/>
+      <circle cx="7" cy="2" r="2.5"/>
+      <circle cx="7" cy="62" r="2.5"/>
+      <circle cx="2" cy="7" r="2.5"/>
+      <circle cx="62" cy="7" r="2.5"/>
+      <circle cx="17" cy="2" r="2.5"/>
+      <circle cx="17" cy="62" r="2.5"/>
+      <circle cx="2" cy="17" r="2.5"/>
+      <circle cx="62" cy="17" r="2.5"/>
+      <circle cx="27" cy="2" r="2.5"/>
+      <circle cx="27" cy="62" r="2.5"/>
+      <circle cx="2" cy="27" r="2.5"/>
+      <circle cx="62" cy="27" r="2.5"/>
+      <circle cx="37" cy="2" r="2.5"/>
+      <circle cx="37" cy="62" r="2.5"/>
+      <circle cx="2" cy="37" r="2.5"/>
+      <circle cx="62" cy="37" r="2.5"/>
+      <circle cx="47" cy="2" r="2.5"/>
+      <circle cx="47" cy="62" r="2.5"/>
+      <circle cx="2" cy="47" r="2.5"/>
+      <circle cx="62" cy="47" r="2.5"/>
+      <circle cx="57" cy="2" r="2.5"/>
+      <circle cx="57" cy="62" r="2.5"/>
+      <circle cx="2" cy="57" r="2.5"/>
+      <circle cx="62" cy="57" r="2.5"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" fill="#104b40" mask="url(#paper)"/>
+  <path d="M17 49V15H32C46 15 46 34 32 34H23M31 34L43 49" stroke="#fffbed" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M28 30L36 38L53 20" stroke="#104b40" stroke-width="11"/>
+  <path d="M28 30L36 38L53 20" stroke="#c0f291" stroke-width="5"/>
+</svg>

@@ -38,4 +38,4 @@ reprostamp app benchmark --suite examples/app/evaluation.json \\
   --cache .reprostamp/app-cache --out .reprostamp/app-evaluation
 ```
 
-For the experimental run, add `--ollama-model qwen2.5-coder:3b --planner-model qwen2.5-coder:1.5b`, use a fresh output path, and repeat the preview command with its approval digest. Reports record all trials in JSON, including failures and provider usage where reported. The Markdown report links each trial to its executable evidence. [CLI walkthrough](../README.md#run-the-paired-evaluation)
+For the experimental run, add `--ollama-model qwen2.5-coder:3b --planner-model qwen2.5-coder:1.5b`, use a fresh output path, and repeat the preview command with its approval digest. Reports record all trials in JSON, including failures and provider usage where reported. The Markdown report links each trial to its executable evidence. [CLI walkthrough](GUIDE.md#run-the-paired-evaluation)

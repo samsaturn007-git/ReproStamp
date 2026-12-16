@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./style.css";
 
 export const metadata: Metadata = {
+  icons: { icon: "/reprostamp.svg" },
   title: "ReproStamp",
   description: "Review verification runs and browser evidence.",
 };

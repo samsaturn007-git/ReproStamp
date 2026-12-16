@@ -90,7 +90,7 @@ The implementation audit on 23 November 2026 reran both dependency suites agains
 
 ## PRD-03 readiness
 
-Setup verified on 23 November 2026. The required PRD-02 exit gate passed. Docker Compose now provides a pinned local PostgreSQL service, the Python API stack installs as an optional extra, and the dashboard has a locked npm dependency tree. [PRD-03 requirements](prds/PRD-03-dashboard-and-durable-runs.md) · [Setup commands](../README.md#run-the-local-dashboard)
+Setup verified on 23 November 2026. The required PRD-02 exit gate passed. Docker Compose now provides a pinned local PostgreSQL service, the Python API stack installs as an optional extra, and the dashboard has a locked npm dependency tree. [PRD-03 requirements](prds/PRD-03-dashboard-and-durable-runs.md) · [Setup commands](GUIDE.md#run-the-local-dashboard)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -103,7 +103,7 @@ Setup verified on 23 November 2026. The required PRD-02 exit gate passed. Docker
 
 ## PRD-03
 
-Implemented on 23 November 2026. The local dashboard submits comparisons against registered repositories and profiles using an owner session and CSRF protection. PostgreSQL records execution states, attempts, events, and artifact references. Submission freezes the Git commits, profile, and independent harness. The worker retries once after lease expiry and publishes evidence only under the active fencing token. The dashboard resumes the timeline and displays case results, verdict reasons, and a 30-day evidence expiry. [Run the dashboard](../README.md#run-the-local-dashboard)
+Implemented on 23 November 2026. The local dashboard submits comparisons against registered repositories and profiles using an owner session and CSRF protection. PostgreSQL records execution states, attempts, events, and artifact references. Submission freezes the Git commits, profile, and independent harness. The worker retries once after lease expiry and publishes evidence only under the active fencing token. The dashboard resumes the timeline and displays case results, verdict reasons, and a 30-day evidence expiry. [Run the dashboard](GUIDE.md#run-the-local-dashboard)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -124,7 +124,7 @@ A fresh readiness audit on 23 November 2026 reran `.venv/bin/python tests/prd03_
 
 ## PRD-04
 
-Started on 23 November 2026 on `codex/prd04-github-pilot` from the locally verified PRD-02 and PRD-03 checkpoint `de86859`. The dedicated private checkout fixture at [reprostamp-checkout-pilot](https://github.com/samsaturn007-git/reprostamp-checkout-pilot) starts from `d3e8d0413daf4064085e7713206c3fa937d95b15`. The repository contains the fixture application and lockfile. The profile, harness, credential files, and evidence stay outside it. [Run the pilot](../README.md#run-the-github-pilot)
+Started on 23 November 2026 on `codex/prd04-github-pilot` from the locally verified PRD-02 and PRD-03 checkpoint `de86859`. The dedicated private checkout fixture at [reprostamp-checkout-pilot](https://github.com/samsaturn007-git/reprostamp-checkout-pilot) starts from `d3e8d0413daf4064085e7713206c3fa937d95b15`. The repository contains the fixture application and lockfile. The profile, harness, credential files, and evidence stay outside it. [Run the pilot](GUIDE.md#run-the-github-pilot)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -169,7 +169,7 @@ Rechecked the pre-PRD setup and PRD-01 through PRD-04 on 23 November 2026. All p
 
 ## PRD-05
 
-Started on 23 November 2026. `reprostamp suggest` previews the issue summary, the receipt's repeated baseline assertion, and owner-selected files at the base commit. The approval digest binds this context to the provider, budgets, and output directory. The CLI validates the resulting changes in disposable Git storage and saves the proposal, patch hash, and usage metadata. The maintainer applies and commits any changes separately. [Run the suggestion workflow](../README.md#review-a-repair-suggestion)
+Started on 23 November 2026. `reprostamp suggest` previews the issue summary, the receipt's repeated baseline assertion, and owner-selected files at the base commit. The approval digest binds this context to the provider, budgets, and output directory. The CLI validates the resulting changes in disposable Git storage and saves the proposal, patch hash, and usage metadata. The maintainer applies and commits any changes separately. [Run the suggestion workflow](GUIDE.md#review-a-repair-suggestion)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -217,7 +217,7 @@ Rechecked setup and PRD-01 through PRD-05 on 24 November 2026. PRD-04 is the dir
 
 ## PRD-06
 
-Implemented and verified on 24 November 2026. **Replay failing case** queues five isolated attempts for the selected browser and case using the source commit and frozen profile. The dashboard shows durations, outcomes, and available traces. Replay classifications remain separate from verification verdicts. Repository failure history groups receipt-backed application assertions and runner or dependency failures. [Dashboard workflow](../README.md#replay-a-failing-case)
+Implemented and verified on 24 November 2026. **Replay failing case** queues five isolated attempts for the selected browser and case using the source commit and frozen profile. The dashboard shows durations, outcomes, and available traces. Replay classifications remain separate from verification verdicts. Repository failure history groups receipt-backed application assertions and runner or dependency failures. [Dashboard workflow](GUIDE.md#replay-a-failing-case)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -239,7 +239,7 @@ The order-dependent case passed all five isolated attempts. The original failed 
 
 ## PRD-07
 
-Implemented on 24 November 2026. The recorded live PRD-04 gate and a fresh local GitHub pilot run verified the direct dependency. `.venv/bin/python tests/prd04_pilot.py` retried a lost check-creation response, published failure and success for the tested commits, and preserved evidence for a superseded head. The post-migration pilot passed again and retained its logs and receipts in `.reprostamp/prd04-pilot-g59ayht3/`. Offline verification matched the three archived live receipts to their recorded SHAs and 12 attempts each. [PRD-07 specification](prds/PRD-07-visual-accessibility-review.md) · [Dashboard workflow and keyboard walkthrough](../README.md#review-visual-and-accessibility-changes)
+Implemented on 24 November 2026. The recorded live PRD-04 gate and a fresh local GitHub pilot run verified the direct dependency. `.venv/bin/python tests/prd04_pilot.py` retried a lost check-creation response, published failure and success for the tested commits, and preserved evidence for a superseded head. The post-migration pilot passed again and retained its logs and receipts in `.reprostamp/prd04-pilot-g59ayht3/`. Offline verification matched the three archived live receipts to their recorded SHAs and 12 attempts each. [PRD-07 specification](prds/PRD-07-visual-accessibility-review.md) · [Dashboard workflow and keyboard walkthrough](GUIDE.md#review-visual-and-accessibility-changes)
 
 The profile selects a browser and routes. The approved harness captures each route twice per commit under the pinned image, viewport, fonts, and page seed. The receipt includes the pixel diff and newly detected axe findings. Checks default to advisory. The single dashboard owner can approve the exact candidate screenshot, and a fresh comparison uses approvals available at its first worker claim.
 
@@ -291,7 +291,7 @@ The retained local PRD-04 pilot log and check capture also confirm reconciliatio
 
 ## PRD-08
 
-Started on 24 November 2026 after checking the previous exit gates. The starter uses one React and FastAPI task-tracker template. The request or local JSON controls the project name, optional task fields, and ordered status labels. The CLI exports locked source and a `starter_validation` receipt. [PRD-08 specification](prds/PRD-08-verified-app-starter.md) · [Starter workflow](../README.md#generate-and-validate-a-task-tracker)
+Started on 24 November 2026 after checking the previous exit gates. The starter uses one React and FastAPI task-tracker template. The request or local JSON controls the project name, optional task fields, and ordered status labels. The CLI exports locked source and a `starter_validation` receipt. [PRD-08 specification](prds/PRD-08-verified-app-starter.md) · [Starter workflow](GUIDE.md#generate-and-validate-a-task-tracker)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -321,7 +321,7 @@ Rechecked the starter exit gate on 24 November 2026 before adopting the archived
 
 ## PRD-09
 
-Implemented on 24 November 2026 using the approved scope derived from the archived proposal. The CLI generates one React and FastAPI task-tracker template with typed configuration and presentation patches. Exports include a command and preview manifest, MIT license, dependency locks, unit tests, and startup instructions. The independently maintained Playwright harness stays outside the export. [Active specification](prds/PRD-09-bounded-app-generation-and-evaluation.md) · [CLI workflow](../README.md#generate-a-task-tracker-with-a-bounded-patch) · [Evaluation](PRD09_EVALUATION.md)
+Implemented on 24 November 2026 using the approved scope derived from the archived proposal. The CLI generates one React and FastAPI task-tracker template with typed configuration and presentation patches. Exports include a command and preview manifest, MIT license, dependency locks, unit tests, and startup instructions. The independently maintained Playwright harness stays outside the export. [Active specification](prds/PRD-09-bounded-app-generation-and-evaluation.md) · [CLI workflow](GUIDE.md#generate-a-task-tracker-with-a-bounded-patch) · [Evaluation](PRD09_EVALUATION.md)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -510,3 +510,49 @@ Started from a fresh public clone of `main` at `e2837d1`. The quickstart adds a 
 | `./scripts/setup.sh --all-browsers`, `.venv/bin/python scripts/prepare-checkout.py`, `.venv/bin/python scripts/prepare_fixture.py shipping`, `.venv/bin/python tests/prd02_exit_gate.py` | All three browser smoke checks passed. Checkout and shipping each completed 12 attempts and 24 cases. Independent replay matched. Corrupt bundles, changed oracle, repeatable failure, missing case, unsupported browser and missing image checks passed. |
 
 No local quickstart checks remain open. This run used native Linux ARM64 containers. The AMD64 sample was checked offline. The full historical acceptance audit and optional provider integrations were outside this quickstart check.
+
+## Local receipt explorer — 16 December 2026
+
+This dashboard extension builds on the completed PRD-02, PRD-03 and PRD-14 evidence. It leaves the pinned release, approved runner, harness, profiles, and published samples unchanged. The working tree dashboard adds searchable run history, browser-local ZIP inspection, candidate comparison with input warnings, screenshots, trace downloads, attempt timings and a copyable summary. [Usage and preview limits](GUIDE.md#explore-a-receipt-locally)
+
+| Command or check | Observed result |
+| --- | --- |
+| `npm --prefix dashboard run typecheck` and `npm --prefix dashboard run build` | Passed. The production build includes the owner dashboard, explorer and a route limited to three named checkout samples. |
+| `.venv/bin/python scripts/verify_demo_evidence.py` and `.venv/bin/python tests/prd13_exit_gate.py` | All three reviewed bundles matched their expected identities and outcomes. All 12 displayed checkout attempts and linked evidence matched. |
+| `REPROSTAMP_PG_PORT=55494 .venv/bin/python tests/prd03_exit_gate.py` | Passed against the local PostgreSQL service. Recovery delivered 38 ordered events, one accepted receipt, and the expected trace. Access, cancellation, retry exhaustion, migration and expiry checks passed. Evidence in `.reprostamp/prd03-gates-58qhzyce/`. |
+| `.venv/bin/python scripts/setup_prd03.py --stop` and `docker ps` | Stopped the database after testing. No running containers remained. |
+| `npm --prefix dashboard run start -- --port 3217` and `node tests/receipt_explorer.cjs` | Chromium found 18 passes and six failed assertions in the fixed receipt, decoded a screenshot and downloaded the exact trace. Candidate comparison found six changed results. AMD64 comparison warned of drift with unchanged outcomes. Clipboard, local import without requests, altered payload and artifact rejection, and all three views at 1440, 768, 390 and 320 CSS pixels passed. |
+| Additional Chromium ZIP imports and `git diff --check` | The recovered owner ZIP displayed Verified. The retained PRD-01 symlink ZIP displayed Policy blocked with missing outcomes. Whitespace check passed. |
+
+No numbered exit gate was reopened. This is a local dashboard change. The explorer checks hashes and selected display fields. The CLI remains authoritative for strict bundle validation. The new UI was exercised in host Chromium only. No release or public deployment was performed.
+
+## Dashboard usability and end-to-end audit — 16 December 2026
+
+The working tree adds a receipt-style checkout summary, a stamp logo, search by browser or case, a **Needs review** filter for candidate results, local ZIP management and a reset action for Git refs. The checkout narrative requires the exact reviewed payload digest. An unrelated file cannot acquire it by using the sample filename. The owner dashboard and explorer retain separate execution states, assertion outcomes and verdicts. The [operator guide](GUIDE.md) contains the detailed commands previously in the root README.
+
+The audit used the existing prepared fixtures and pinned Linux images. The owner profiles and test harnesses remained outside each application tree. Private logs, restored data and temporary checks live under `.reprostamp/ux/`. Numbered test scripts also print their separate evidence directories in the logs. PostgreSQL ran on loopback with `REPROSTAMP_PG_PORT=55494` for the working tree, 55492 for the tagged release and 55496 for the isolated restore.
+
+| Command or check | Observed result |
+| --- | --- |
+| `npm --prefix dashboard run build`, `npm --prefix dashboard run typecheck`, `.venv/bin/python -m compileall -q src scripts tests experiments/prd10`, `.venv/bin/python -m pip check` | Passed. Next built both dashboard routes and the sample endpoint. |
+| `npm --prefix dashboard run start -- --port 3217`, `node tests/receipt_explorer.cjs` | Passed screenshot decoding, trace bytes, candidate differences, environment warnings, clipboard, private imports, tamper rejection, search, status filters and widths 1440, 768, 390 and 320. A substituted valid sample was rejected. With the samples unavailable two imported ZIPs compared successfully and could be closed individually. |
+| `bash .reprostamp/ux/browsers.sh` | Served the compiled explorer and public sample assets on loopback inside the pinned network-isolated Playwright image. Chromium 159.0.8154.6, Firefox 159.0 and WebKit 27.2 passed expansion, screenshot, filter, import, comparison and layout checks. WebKit initially exceeded a 10-second UI automation wait. The full click path passed with a 30-second wait. Comparison deadlines were unchanged. |
+| `node .reprostamp/ux/axe.cjs`, `node scripts/capture_explorer.cjs`, `python3 .reprostamp/ux/links.py` | axe-core 4.11 found no violations under the selected WCAG A/AA rules in the matrix, comparison, environment, sign-in, run review and new-run views in Chromium. This was an automated scan. Captured the signed-out explorer and separately the fixture form without owner history. Checked links and anchors across the README, guide, status and two linked experiment documents. |
+| `.venv/bin/python tests/prd01_exit_gate.py` and `.venv/bin/python tests/prd02_exit_gate.py` | Passed all ten CLI scenarios, including cleanup after four timeouts. Checkout and shipping each had 12 attempts and 24 outcomes. Independent replay, changed assertions, damaged bundles, missing cases, unavailable browsers and mismatched replay inputs behaved as expected. |
+| `.venv/bin/python tests/prd03_exit_gate.py` | Passed default-ref reset, submission, empty database migration, duplicate handling, worker loss, frozen input recovery, stale writes, cancellation, exhausted retry and evidence expiry. Chromium reconnected from event 3, recovered 36 ordered events and downloaded the single accepted receipt and trace. |
+| `.venv/bin/python tests/prd04_pilot.py` | Passed local webhook and real comparison checks, including duplicate delivery, lost response, superseded evidence and a head that moved during a run. |
+| `.venv/bin/python tests/prd05_exit_gate.py docs/demo/checkout-receipt.zip` | Passed simulated OpenAI and Ollama checks and approval boundaries. The two reviewed commits produced VERIFIED and FAILED respectively, each over 12 attempts. |
+| `.venv/bin/python tests/prd06_exit_gate.py` | Passed five-attempt replay, source integrity, authorization, failure grouping, expiry and mobile UI checks. The mixed sample recorded three passes and two assertion failures. |
+| `.venv/bin/python tests/prd07_exit_gate.py` | All eight visual and accessibility scenarios passed, including changed pixels, approval binding, an accessibility regression, missing evidence, authenticated images and offline replay. |
+| `.venv/bin/python tests/prd08_exit_gate.py --cache .reprostamp/prd08-cache` | Both configurations passed all nine checks. Extracted-source revalidation, invalid configuration, approval and tamper detection passed. |
+| `.venv/bin/python tests/prd09_exit_gate.py --cache .reprostamp/prd08-cache` | Passed reproducible export, extracted-source checks and the scripted paired benchmark. Single-stage passed 1/2, plan and review 2/2. All three browsers caught the intentional presentation error. |
+| `.reprostamp/prd10-venv/bin/python -m experiments.prd10.benchmark --temporal-cli .reprostamp/prd10-tools/temporal --out .reprostamp/ux/benchmark` | Verified six equivalent receipts across PostgreSQL and Temporal, with two controls and four crash trials. |
+| GitHub Actions read-only API for runs `45440477070` and `45440476886`, `.venv/bin/reprostamp verify` and `.venv/bin/reprostamp starter verify` | Both existing jobs reported success on `9d901abc608496284590b2caf63d5d98c7d8f0b6`. All 11 retained AMD64 release bundles passed integrity checks with the corresponding verifier. The archived local-model repair, starter, app and four benchmark receipts also passed integrity checks, including the failed and incomplete trials. |
+| `REPROSTAMP_PG_PORT=55492 node tests/prd12_local.cjs .reprostamp/ux/owner` | The tagged dashboard resumed from event 3, returned VERIFIED after 12 attempts and retained all 27 events and identical receipt bytes after restart. Anonymous operations and downloads were denied. |
+| `REPROSTAMP_PG_PORT=55492 python3 scripts/local_release.py backup .reprostamp/ux/backup`, `shasum -a 256 -c SHA256SUMS`, `pg_restore --single-transaction --exit-on-error --no-owner --no-privileges`, `node .reprostamp/ux/owner.cjs` | Restored the dump and evidence archive in a separate tagged clone and fresh volume. The current dashboard opened 12 attempts and 27 events. Anonymous run, timeline and ZIP access returned 401. Search, default ref reset and opening the run in the explorer passed. The restored receipt matched byte for byte and `.venv/bin/reprostamp verify .reprostamp/ux/restored.zip` verified 37 files. |
+| `.venv/bin/python scripts/verify_demo_evidence.py`, `.venv/bin/python tests/prd13_exit_gate.py` | Three reviewed payloads, commit pairs and expected outcomes matched. All 12 displayed attempts, builds and linked evidence agreed with the checkout receipt. |
+| `node tests/prd13_public.cjs "$url" .reprostamp/ux/public13`, `node tests/prd14_public.cjs "$url" .reprostamp/ux/retry14` using the [published walkthrough](https://github.com/samsaturn007-git/ReproStamp/tree/3b0f09db6eadda7f0d87529c3869508743f906d7/docs/demo) | Signed-out desktop, mobile and keyboard download passed. GitHub returned HTTP 429 on the initial link check. A complete retry passed both commit statuses, all eight links and byte comparisons for all three ZIPs. |
+| `reprostamp replay docs/demo/checkout-amd64.zip` with the separate prepared AMD64 checkout, followed by `reprostamp verify` and `reprostamp diff-receipts` | The concurrent emulated replay produced an intact INCONCLUSIVE receipt. Firefox exceeded the 45-second deadline on the first baseline attempt and a candidate test timed out. After other workloads stopped, `bash .reprostamp/ux/replay.sh` repeated the comparison with unchanged inputs and deadlines. All 12 attempts completed. The 37-file receipt verified, the inputs matched and no case outcomes changed. Both receipts are retained under `.reprostamp/ux/{amd64,isolated}/`. |
+| `.venv/bin/python scripts/setup_prd03.py --stop`, `docker ps`, `docker ps -a --filter label=io.reprostamp.run`, `git diff --check` | No running containers or leftover comparison containers. The restored API and PostgreSQL instances stopped. Whitespace checks passed. The existing local explorer on port 3217 was restarted against the new build and returned HTTP 200. |
+
+No required numbered gate remains open from this audit. Live model requests, new GitHub check writes and CI dispatches were outside this run. The optional live OpenAI adapter check remains open. No release tag, public demo or remote branch was changed.

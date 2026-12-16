@@ -37,6 +37,10 @@ async function main() {
     await page.getByRole("button", { name: "New run", exact: true }).first().click();
     await page.getByLabel("Repository").selectOption("checkout");
     await page.getByLabel("Profile").selectOption("checkout");
+    await page.getByLabel("Candidate ref").fill("checkout-base");
+    await page.getByText(/Both refs point to the same version/).waitFor();
+    await page.getByRole("button", { name: "Reset refs" }).click();
+    assert.equal(await page.getByLabel("Candidate ref").inputValue(), "checkout-fixed");
     await page.getByRole("button", { name: "Start run", exact: true }).click();
     await page.getByRole("heading", { name: "Discount checkout", exact: true }).waitFor();
     const id = new URL(page.url()).searchParams.get("run");

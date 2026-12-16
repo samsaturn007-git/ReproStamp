@@ -4,12 +4,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, errorMessage, writeHeaders, type Schema } from "../lib/client";
 import { RunReview, Badge, when } from "./review";
 
+import { Navigation } from "./navigation";
+import { Search } from "lucide-react";
+
 type Run = Schema["RunSummary"];
 type Registry = Schema["Registry"];
 
 export default function Dashboard() {
   const [csrf, setCsrf] = useState<string | null>();
   const [registry, setRegistry] = useState<Registry>();
+  const [query, setQuery] = useState("");
   const [runs, setRuns] = useState<Run[]>([]);
   const [selected, setSelected] = useState("");
   const [error, setError] = useState("");
@@ -17,8 +21,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     setSelected(new URLSearchParams(window.location.search).get("run") ?? "");
-    api.GET("/api/v1/session").then(({ data }) => setCsrf(data?.csrf_token ?? null)).catch(() => {
-      setError("The local API is unavailable.");
+    api.GET("/api/v1/session").then(({ data, response }) => {
+      if (!data && response.status !== 401) throw new Error();
+      setCsrf(data?.csrf_token ?? null);
+    }).catch(() => {
+      setError("Start the local API and refresh to sign in. You can still explore receipts without signing in.");
       setCsrf(null);
     });
   }, []);
@@ -60,16 +67,20 @@ export default function Dashboard() {
       setCsrf(null);
       setRegistry(undefined);
       setRuns([]);
+      setQuery("");
       setError("");
     } catch { setError("Could not sign out. Try again."); }
   }
 
+  const matchingRuns = runs.filter(run => [run.id, run.base_sha, run.head_sha, run.state, run.verdict, run.replay?.case_id,
+    registry?.repositories.find(repo => repo.id === run.request.repo_id)?.label, ...Object.values(run.request)]
+    .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+
   return (
     <>
-      <header className="topbar">
-        <div className="brand"><span className="stamp" aria-hidden="true">R</span>ReproStamp</div>
+      <Navigation>
         {csrf && <button className="quiet" onClick={signOut}>Sign out</button>}
-      </header>
+      </Navigation>
       {csrf === undefined ? <main className="login"><p role="status">Connecting to ReproStamp…</p></main> :
         !csrf ? <SignIn error={error} onError={setError} onSession={setCsrf} /> :
         <main className="shell">
@@ -79,8 +90,10 @@ export default function Dashboard() {
               <button className="primary compact" disabled={!registry} onClick={() => setShowForm(true)}>New run</button>
             </div>
             {runs.length === 0 && <p className="muted sidebar-empty">No verification runs yet.</p>}
+            <label className="search"><Search size={16}/><input type="search" aria-label="Search runs" placeholder="Search ref, ID or verdict" value={query} onChange={e => setQuery(e.target.value)}/></label>
+            {runs.length > 0 && !matchingRuns.length && <p className="muted sidebar-empty">No matching runs. <button className="quiet compact" onClick={() => setQuery("")}>Clear search</button></p>}
             <ul className="run-list">
-              {runs.map((run) => (
+              {matchingRuns.map((run) => (
                 <li key={run.id}>
                   <button className="run-link" aria-current={selected === run.id ? "true" : undefined}
                     onClick={() => { choose(run.id); setShowForm(false); }}>
@@ -132,21 +145,23 @@ function SignIn({ error, onError, onSession }: {
       const { data, error } = await api.POST("/api/v1/session", { body: { password } });
       if (data) onSession(data.csrf_token);
       else onError(errorMessage(error, "Could not sign in."));
-    } catch { onError("The local API is unavailable."); }
+    } catch { onError("Start the local API and refresh to sign in. You can still explore receipts without signing in."); }
     finally { setBusy(false); }
   }
 
   return (
     <main className="login">
       <form className="panel login-card" onSubmit={submit}>
+        <span className="eyebrow">Run dashboard</span>
         <h1>Owner sign-in</h1>
-        <p className="muted">Enter the owner password generated during local setup.</p>
+        <p className="muted">Sign in to compare commits and review past runs. The setup command prints the location of your password file.</p>
         <label>Owner password
           <input autoComplete="current-password" type="password" required autoFocus value={password}
             onChange={(event) => setPassword(event.target.value)} />
         </label>
         {error && <p className="alert" role="alert">{error}</p>}
         <button className="primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <a className="outline" href="/explore">Explore receipts without signing in →</a>
       </form>
     </main>
   );
@@ -175,6 +190,7 @@ function RunForm({ registry, csrf, onCreated, onClose }: {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy || !selected) return;
+    if (!base.trim() || !head.trim()) return setError("Enter both Git refs.");
     setBusy(true);
     setError("");
     const body = { repo_id: repo, profile_id: profile, base_ref: base.trim(), head_ref: head.trim() };
@@ -193,8 +209,8 @@ function RunForm({ registry, csrf, onCreated, onClose }: {
   return (
     <section className="new-run">
       <h1>New verification run</h1>
-      <p className="muted">Choose a registered repository and profile, then enter the two Git refs to compare.</p>
-      <form className="panel run-form" onSubmit={submit}>
+      <p className="muted">Pick the test profile, then enter a branch, tag or commit SHA for each version.</p>
+      <form className="panel run-form" onChange={() => setError("")} onSubmit={submit}>
         <div className="form-grid">
           <label>Repository
             <select value={repo} disabled={busy} onChange={(event) => {
@@ -219,9 +235,13 @@ function RunForm({ registry, csrf, onCreated, onClose }: {
             <input value={head} onChange={(event) => setHead(event.target.value)} required maxLength={256} disabled={busy} />
           </label>
         </div>
+        {base.trim() && base.trim() === head.trim() && <p role="status" className="notice">Both refs point to the same version. Change the candidate to test a fix.</p>}
+        <p className="notice"><strong>Baseline</strong> is the version with the bug. <strong>Candidate</strong> is the proposed fix. Both run against the same independent tests.</p>
         {error && <p className="alert" role="alert">{error}</p>}
         <div className="actions">
           <button className="primary" disabled={busy || !selected}>{busy ? "Queuing run…" : "Start run"}</button>
+          <button type="button" className="outline" disabled={busy || !selected}
+            onClick={() => { chooseProfile(selected); setError(""); }}>Reset refs</button>
           {onClose && <button className="quiet" type="button" onClick={onClose} disabled={busy}>Back to run</button>}
         </div>
       </form>

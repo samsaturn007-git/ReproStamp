@@ -1,6 +1,6 @@
 # Keep PostgreSQL for durable verification jobs
 
-The PostgreSQL queue remains the production workflow engine. A local Temporal prototype tests one alternative for crash recovery. The prototype lives under `experiments/prd10` and installs its SDK in a separate environment. [PRD-10 scope](prds/PRD-10-workflow-recovery-comparison.md) · [Run the experiment](../README.md#compare-worker-recovery)
+The PostgreSQL queue remains the production workflow engine. A local Temporal prototype tests one alternative for crash recovery. The prototype lives under `experiments/prd10` and installs its SDK in a separate environment. [PRD-10 scope](prds/PRD-10-workflow-recovery-comparison.md) · [Run the experiment](GUIDE.md#compare-worker-recovery)
 
 ## Method
 
