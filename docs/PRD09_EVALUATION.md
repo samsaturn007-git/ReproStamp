@@ -11,7 +11,7 @@ The fixed oracle ran API health, task CRUD, browser task lifecycle, exact status
 | Single stage | 1 / 2 | 2 | 2 | 5,779 | 62.03 |
 | Plan and review | 2 / 2 | 2 | 6 | 13,489 | 46.07 |
 
-The single-stage Studio Requests draft failed the empty-state assertion in all three engines. The scripted review corrected the message, and all three engines passed. The deterministic provider reports bytes, with no token counts or billed API cost. The scripted behavior was chosen to test that the oracle distinguishes passing and failing outputs. [Golden report](../.reprostamp/prd09-gates-8gj2e_ly/benchmark/report.md) · [Raw golden results](../.reprostamp/prd09-gates-8gj2e_ly/benchmark/report.json)
+The single-stage Studio Requests draft failed the empty-state assertion in all three engines. The scripted review corrected the message, and all three engines passed. The deterministic provider reports bytes, with no token counts or billed API cost. The scripted behavior was chosen to test that the oracle distinguishes passing and failing outputs. Local reports are under `.reprostamp/prd09-gates-8gj2e_ly/benchmark/`.
 
 ## Experimental results
 
@@ -22,7 +22,7 @@ The live run used Ollama with `qwen2.5-coder:3b` for generation and `qwen2.5-cod
 | Single stage | 0 / 2 | 2 | 2 | 1,514 | 189 | 211.51 |
 | Plan and review | 1 / 2 | 2 | 6 | 3,593 | 442 | 182.53 |
 
-Field Notes passed after planning and review. In the single-stage trial, Chromium exceeded the startup window while Firefox and WebKit caught the extra status label. Both Studio Requests outputs added an extra status label and task fields. The browser and API checks caught these differences in all three engines. Each arm used one live attempt per fixture, and other checks were running during part of the live benchmark. The timings reflect those conditions. Repeated trials would be needed to estimate model variance or make a stable speed comparison. [Live report](../.reprostamp/prd09-final-live-sOMXdS/results/report.md) · [Raw live results](../.reprostamp/prd09-final-live-sOMXdS/results/report.json)
+Field Notes passed after planning and review. In the single-stage trial, Chromium exceeded the startup window while Firefox and WebKit caught the extra status label. Both Studio Requests outputs added an extra status label and task fields. The browser and API checks caught these differences in all three engines. Each arm used one live attempt per fixture, and other checks were running during part of the live benchmark. The timings reflect those conditions. Repeated trials would be needed to estimate model variance or make a stable speed comparison. Local reports are under `.reprostamp/prd09-final-live-sOMXdS/results/`.
 
 ## Context selection
 
@@ -34,7 +34,7 @@ In the live trials, selected context used 2,048–2,235 bytes against 15,438–1
 
 ```sh
 reprostamp starter prepare --cache .reprostamp/app-cache
-reprostamp app benchmark --suite examples/app/evaluation.json \\
+reprostamp app benchmark --suite examples/app/evaluation.json \
   --cache .reprostamp/app-cache --out .reprostamp/app-evaluation
 ```
 
