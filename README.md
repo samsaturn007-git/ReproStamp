@@ -14,15 +14,15 @@
   <a href="docs/demo/github-evidence.md">GitHub checks</a>
 </p>
 
-ReproStamp runs the same independent Playwright tests on two Git commits in Chromium, Firefox and WebKit. It packages the results, screenshots, traces and logs into a **verification receipt** you can inspect offline or replay on another machine.
+A checkout patch turns a $110 charge into $90. How can a reviewer tell whether the test would have caught the original mistake?
 
-[**Try the receipt explorer in your browser →**](https://samsaturn007-git.github.io/ReproStamp/) No installation or sign-in needed. Expand a browser to inspect the failure, or choose **Compare receipts** to see what changed between patches.
+ReproStamp runs an independent Playwright suite against two Git commits in Chromium, Firefox and WebKit. It saves the results, screenshots, logs and traces in a **verification receipt**. Open it offline, compare two proposed fixes, or replay the case on another machine.
 
 [![ReproStamp showing the checkout fix, six expected baseline failures and 12 passing candidate checks](docs/images/checkout.png)](https://samsaturn007-git.github.io/ReproStamp/)
 
 ## Why is this run verified if six checks failed?
 
-A $10 promo **increased** a $100 order to $110. The first thing a reviewer needs to know is whether the test caught that bug before the patch.
+The demo shop adds a $10 discount to the order instead of subtracting it. The receipt includes a control case without a coupon, so a patch that simply subtracts $10 from every order would fail too.
 
 | Checkout | Original | Ineffective patch | Fix |
 | --- | ---: | ---: | ---: |
@@ -33,6 +33,16 @@ Each browser tried each version twice. All six original discount checks reproduc
 
 [Inspect all 12 attempts for the fix](docs/demo/README.md) · [Compare both pull requests](docs/demo/github-evidence.md) · [Download the reviewed ZIP](https://raw.githubusercontent.com/samsaturn007-git/ReproStamp/f318f09789796f00893a03bdad4b31dcb3ca6fa9/docs/demo/checkout-receipt.zip)
 
+## What the runner writes
+
+| File | What to check |
+| --- | --- |
+| `receipt.md` | Read the verdict and browser matrix during code review. |
+| `result.json` | Inspect individual attempts, commit IDs and case outcomes programmatically. |
+| `receipt.zip` | Open the evidence in the explorer and check the bundle’s integrity before sharing it. |
+
+The [Python CLI](src/reprostamp/cli.py) prepares the two checkouts and verifies saved bundles. Playwright runs in a Linux container. The [Next.js and TypeScript explorer](dashboard/) reads ZIP files in the browser. The full run dashboard adds FastAPI and PostgreSQL for run history. You can inspect a saved receipt without those services.
+
 ## Explore a receipt locally
 
 Clone the repository with Git. With Python 3.12 or newer you can check the three saved receipts immediately, without installing packages or starting Docker.
@@ -42,6 +52,8 @@ git clone https://github.com/samsaturn007-git/ReproStamp.git
 cd ReproStamp
 python3 scripts/verify_demo_evidence.py --summary
 ```
+
+Look for two `VERIFIED` rows for the fix, one per CPU architecture, and a `FAILED` row for the ineffective patch. All three integrity checks should pass. A valid bundle can document a failed fix.
 
 [See the GitHub Actions receipt checks](https://github.com/samsaturn007-git/ReproStamp/actions/workflows/demo.yml)
 
