@@ -6,7 +6,6 @@ on:
     paths:
       - 'dashboard/**'
       - 'docs/demo/**'
-      - 'docs/images/social-preview.png'
       - 'docs/images/social-preview.jpg'
       - 'scripts/verify_demo_evidence.py'
       - '.github/workflows/pages.yml'
