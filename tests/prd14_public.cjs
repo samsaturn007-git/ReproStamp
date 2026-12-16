@@ -28,7 +28,12 @@ async function main() {
     const page = await context.newPage();
     assert.equal((await page.goto(walkthrough, { waitUntil: "domcontentloaded" })).status(), 200);
     const link = page.getByRole("link", { name: "Follow the GitHub pull requests and receipt-backed statuses" });
-    const evidencePage = new URL(await link.getAttribute("href"), page.url()).href;
+    // The walkthrough may be on main. Published statuses must stay on the reviewed commit.
+    const publication = "3b0f09db6eadda7f0d87529c3869508743f906d7";
+    const evidencePage = `https://github.com/samsaturn007-git/ReproStamp/blob/${publication}/docs/demo/github-evidence.md`;
+    const source = await get(context.request,
+      `https://raw.githubusercontent.com/samsaturn007-git/ReproStamp/${publication}/docs/demo/github-evidence.md`);
+    assert.deepEqual(await source.body(), await fs.readFile(path.join(demo, "github-evidence.md")));
     await link.click();
     const article = page.locator("article.markdown-body").filter({
       has: page.getByRole("heading", { name: "GitHub checkout evidence", exact: true }),

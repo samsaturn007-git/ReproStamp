@@ -1,12 +1,40 @@
 # ReproStamp
 
-ReproStamp compares two Git commits against the same independently maintained browser tests. The local CLI reproduces a bug on the base commit, verifies the candidate, and checks for regressions in Chromium, Firefox, and WebKit. Each comparison produces a Verification Receipt you can share, check offline, and replay.
+Did a patch fix the bug without breaking anything else? ReproStamp runs the same independent tests on two Git commits in Chromium, Firefox, and WebKit. It saves a receipt with the tested commits, assertion results, screenshots, and traces.
 
-[Explore the read-only checkout demo and download its verified receipt](docs/demo/README.md).
+**[See the checkout demo](docs/demo/README.md)** · [Compare two real pull requests](docs/demo/github-evidence.md) · [Open the local dashboard guide](docs/LOCAL_RELEASE.md)
+
+In the demo, applying `SAVE10` to a `$100` order raises the total to `$110`. The fix brings it down to `$90`. The regular checkout stays at `$100`. You can inspect all 12 attempts on GitHub without an account.
+
+## Try it
+
+### Check the saved results
+
+With Git and Python 3.12 or newer, run the following in a terminal. This check works offline after cloning and needs no package installation, Docker, or API key.
+
+```sh
+git clone https://github.com/samsaturn007-git/ReproStamp.git
+cd ReproStamp
+python3 scripts/verify_demo_evidence.py --summary
+```
+
+All three receipts should pass integrity checks. The fix records `VERIFIED` on ARM64 and AMD64. The ineffective patch records `FAILED` because it still charges `$110`. To see the same checks directly on GitHub, open the latest successful [Check demo receipts](https://github.com/samsaturn007-git/ReproStamp/actions/workflows/demo.yml) run and read its summary.
+
+### Run a fresh comparison
+
+On macOS or Linux, install Node.js 22.12+ with npm and start Docker with Linux containers. Run this command from the clone above.
+
+```sh
+./scripts/demo.sh
+```
+
+The first run downloads the browser image and dependencies. The script prepares the sample Git repository, runs each commit twice per browser, verifies the receipt, and prints its location. Expect six failed promo assertions on the buggy base and 18 passes overall. The final verdict should be `VERIFIED`. Open `receipt.md` at the printed path or share `receipt.zip`. Each run gets a new directory.
+
+If Docker is unavailable, check that `docker info` shows a running Linux server. If Python cannot create the virtual environment, install the venv package for your Python version. For the [private dashboard](#run-the-local-dashboard), use a full Git clone with tags and Docker Compose.
 
 ## Local setup
 
-Use Git, Python 3.12+, Node.js 22.12+ with npm, and a running local Docker engine for Linux containers. Run these commands from the repository root.
+For manual runs, use the same prerequisites as the fresh comparison. Skip these two commands if you already ran `./scripts/demo.sh`.
 
 ```sh
 ./scripts/setup.sh --all-browsers

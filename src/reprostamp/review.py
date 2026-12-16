@@ -5,8 +5,10 @@ import stat
 import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from PIL import Image, ImageChops, ImageOps
+if TYPE_CHECKING:
+    from PIL import Image
 
 from .integrity import hash_file
 from .profile import Profile, ReviewRoute
@@ -65,7 +67,9 @@ def read_capture(directory: Path, build: BrowserBuild, engine: str, routes: set[
     return Capture(directory, version, entries)
 
 
-def screenshot(capture: Capture, route: ReviewRoute, dimensions: tuple[int, int]) -> tuple[Path, str, Image.Image]:
+def screenshot(capture: Capture, route: ReviewRoute, dimensions: tuple[int, int]) -> tuple[Path, str, "Image.Image"]:
+    from PIL import Image
+
     observation = capture.routes[route.id]
     if observation["visual_error"] is not None:
         raise ValueError(str(observation["visual_error"]))
@@ -83,6 +87,8 @@ def screenshot(capture: Capture, route: ReviewRoute, dimensions: tuple[int, int]
 
 def summarize_visual(route: ReviewRoute, captures: dict[str, list[Capture]], dimensions: tuple[int, int],
                      out: Path, binding: dict, approvals: list[dict]) -> dict:
+    from PIL import Image, ImageChops, ImageOps
+
     summary = {"required": route.visual_required, "status": "unavailable", "detail": None,
                "changed_pixels": None, "artifacts": {}, "binding": None, "applied_approval": None}
     images = {}
