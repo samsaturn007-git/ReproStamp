@@ -14,6 +14,8 @@ Run commands from the repository root. The explorer works on its own. To run new
 
 ## Explore a receipt locally
 
+[Launch the live demo](https://samsaturn007-git.github.io/ReproStamp/) to try the same explorer without installation. The public site can display the three reviewed samples or open a receipt ZIP in your tab. It cannot start runs or retrieve owner evidence. Use the local version below for private work.
+
 Use Node.js 22.12+ and npm from the repository root. The explorer works without Docker, an owner account, a model or a paid service.
 
 ```sh
@@ -393,3 +395,14 @@ node scripts/capture_explorer.cjs
 ```
 
 The capture script opens the reviewed samples in a fresh signed-out context. It replaces `checkout.png`, `comparison.png` and `mobile.png` under `docs/images/`. The separate owner screenshot shows only the new-run form with the fixture defaults. Keep run history, private repositories and credentials out of public screenshots.
+
+
+## Publish the receipt explorer
+
+The [Pages workflow](../.github/workflows/pages.yml) runs on relevant changes to `main` or by manual dispatch on `main`. It verifies the reviewed sample payloads, installs locked dependencies, type-checks the dashboard and builds a static site with `npm --prefix dashboard run build:pages`. Only `dashboard/dist/pages/` is deployed. The owner dashboard, API, worker and database stay local.
+
+After deployment, run the browser checks from the repository root with the same host Chromium used for dashboard tests.
+
+```sh
+node tests/receipt_explorer.cjs --pages https://samsaturn007-git.github.io/ReproStamp/
+```

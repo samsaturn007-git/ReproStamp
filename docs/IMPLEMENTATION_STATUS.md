@@ -556,3 +556,17 @@ The audit used the existing prepared fixtures and pinned Linux images. The owner
 | `.venv/bin/python scripts/setup_prd03.py --stop`, `docker ps`, `docker ps -a --filter label=io.reprostamp.run`, `git diff --check` | No running containers or leftover comparison containers. The restored API and PostgreSQL instances stopped. Whitespace checks passed. The existing local explorer on port 3217 was restarted against the new build and returned HTTP 200. |
 
 No required numbered gate remains open from this audit. Live model requests, new GitHub check writes and CI dispatches were outside this run. The optional live OpenAI adapter check remains open. No release tag, public demo or remote branch was changed.
+
+## Public receipt explorer — 16 December 2026
+
+[Live demo](https://samsaturn007-git.github.io/ReproStamp/) · [Deployment](https://github.com/samsaturn007-git/ReproStamp/actions/runs/49853415611) · [Publishing guide](GUIDE.md#publish-the-receipt-explorer)
+
+The Pages build shares the explorer with the local Next.js dashboard. It publishes a browser bundle, styles, HTML, logo and three reviewed ZIPs. The public entry point has no owner run resolver. The local dashboard continues to support authenticated evidence.
+
+| Command or check | Observed result |
+| --- | --- |
+| `npm --prefix dashboard ci --ignore-scripts --no-audit --no-fund`, `npm --prefix dashboard run typecheck`, `npm --prefix dashboard run build:pages`, `npm --prefix dashboard run build` | All passed in a fresh extraction of the committed dashboard and sample files. |
+| `node tests/receipt_explorer.cjs http://127.0.0.1:3262` and `node tests/receipt_explorer.cjs --pages http://127.0.0.1:3261/ReproStamp/` | Passed on the local production dashboard and a static preview under the project path. |
+| `gh run watch 49853415611 --exit-status` and `node tests/receipt_explorer.cjs --pages https://samsaturn007-git.github.io/ReproStamp/` | GitHub verified the samples and deployed successfully. Signed-out Chromium got HTTP 200, decoded the logo and screenshot, downloaded the exact trace, compared receipts, checked clipboard and environment warnings, and tested imports, tamper rejection and layout at 1440, 768, 390 and 320 pixels. No owner API requests were made, including with a run ID in the URL. ZIP imports generated no network requests. |
+
+No outstanding Pages checks. The site displays recorded comparisons. New verification runs still require a local runner.

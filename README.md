@@ -7,15 +7,18 @@
 <p align="center"><strong>Reproduce a bug on one commit. Verify the fix on another.</strong></p>
 
 <p align="center">
-  <a href="docs/demo/README.md">View a real run</a> ·
-  <a href="#explore-a-receipt-locally">Try the explorer</a> ·
+  <a href="https://samsaturn007-git.github.io/ReproStamp/"><strong>Live demo</strong></a> ·
+  <a href="docs/demo/README.md">Checkout walkthrough</a> ·
+  <a href="#explore-a-receipt-locally">Run locally</a> ·
   <a href="docs/GUIDE.md">Operator guide</a> ·
   <a href="docs/demo/github-evidence.md">GitHub checks</a>
 </p>
 
 ReproStamp runs the same independent Playwright tests on two Git commits in Chromium, Firefox and WebKit. It packages the results, screenshots, traces and logs into a **verification receipt** you can inspect offline or replay on another machine.
 
-![ReproStamp showing the checkout fix, six expected baseline failures and 12 passing candidate checks](docs/images/checkout.png)
+[**Try the receipt explorer in your browser →**](https://samsaturn007-git.github.io/ReproStamp/) No installation or sign-in needed. Expand a browser to inspect the failure, or choose **Compare receipts** to see what changed between patches.
+
+[![ReproStamp showing the checkout fix, six expected baseline failures and 12 passing candidate checks](docs/images/checkout.png)](https://samsaturn007-git.github.io/ReproStamp/)
 
 ## Why is this run verified if six checks failed?
 
