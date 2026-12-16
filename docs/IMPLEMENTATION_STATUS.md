@@ -9,7 +9,7 @@ Complete on 22 November 2026. The local `main` branch contains the setup tools, 
 | `./scripts/setup.sh` | Created `.venv` with Python 3.14.5 and pip 26.1.1. Detected Git 2.54.0, Node.js 26.13.1, npm 11.20.0, and Docker Engine 29.8.2. Installed the locked Playwright 1.65.1 dependencies and passed 1 Chromium smoke test. |
 | `/Users/samueldsouza/Desktop/DEVPROJ/scripts/setup.sh` from the parent directory | Reused `.venv` and the cached image, reinstalled the locked smoke dependencies, and passed 1 Chromium smoke test. |
 | `docker buildx imagetools inspect mcr.microsoft.com/playwright:v1.65.1-noble` | Confirmed that the digest pinned in [`image.txt`](../tools/runner-smoke/image.txt) is the OCI index with Linux ARM64 and AMD64 images. |
-| `shasum -a 256 -c CONTENTS_SHA256.txt` from [`docs/reference/original_prd_pack`](reference/original_prd_pack/README.md) | All 10 files matched the archived checksums after moving the pack. The standalone master PRD also matched byte for byte during initial setup, and the combined PRD contained all 10 documents. |
+| `shasum -a 256 -c CONTENTS_SHA256.txt` from [`docs/reference/original_prd_pack`](https://github.com/samsaturn007-git/ReproStamp/blob/b5176253337575320b4f2aad725f168fa0bb1d72/docs/reference/original_prd_pack/README.md) | All 10 files matched the archived checksums after moving the pack. The standalone master PRD also matched byte for byte during initial setup, and the combined PRD contained all 10 documents. |
 
 Both smoke runs used Chromium `159.0.8154.6` on Linux ARM64 in the local OrbStack Docker context. The test checked that the process ran as a non-root user, the network interfaces were loopback-only, and Chromium could load the local test page. [Playwright Docker documentation](https://playwright.dev/docs/docker) · [Docker none network driver](https://docs.docker.com/engine/network/drivers/none/)
 
@@ -310,7 +310,7 @@ Live inference was verified with local Ollama. The optional hosted OpenAI path h
 
 ## PRD-09 readiness
 
-Rechecked the starter exit gate on 24 November 2026 before adopting the archived proposal as the basis for active scope. [PRD-09 specification](prds/PRD-09-bounded-app-generation-and-evaluation.md) · [Archived PRD-09](reference/original_prd_pack/docs/PHASED_PRDS.md#prd-09--full-stack-app-generation-adaptive-context-and-ab-evaluation-p2)
+Rechecked the starter exit gate on 24 November 2026 before adopting the archived proposal as the basis for active scope. [PRD-09 specification](prds/PRD-09-bounded-app-generation-and-evaluation.md) · [Archived PRD-09](https://github.com/samsaturn007-git/ReproStamp/blob/b5176253337575320b4f2aad725f168fa0bb1d72/docs/reference/original_prd_pack/docs/PHASED_PRDS.md#prd-09--full-stack-app-generation-adaptive-context-and-ab-evaluation-p2)
 
 | Command or check | Observed result |
 | --- | --- |
@@ -353,7 +353,7 @@ Chose the workflow engine comparison on 24 November 2026. The PostgreSQL arm use
 | `.venv/bin/python tests/prd03_exit_gate.py` | Passed migration, duplicate submission, owner authorization, cancellation, exhausted recovery, and expiry. The replacement worker recovered frozen inputs and fenced stale writes. The dashboard resumed at event 3, recovered 36 ordered events, and downloaded one receipt and one trace. Evidence is in `.reprostamp/prd03-gates-hyy8jkc8/`. |
 | `python -m compileall -q src scripts tests experiments/prd10` and `git diff --check` | Passed. |
 
-The local PRD-10 exit gate passed. PostgreSQL reached the replacement app in 10.34–10.78 seconds and Temporal in 11.68–12.21 seconds on this two-crash sample per engine. [Raw benchmark results](../.reprostamp/prd10-20261124-203431/report.json)
+The local PRD-10 exit gate passed. PostgreSQL reached the replacement app in 10.34–10.78 seconds and Temporal in 11.68–12.21 seconds on this two-crash sample per engine. Local report `.reprostamp/prd10-20261124-203431/report.json`.
 
 ## PRD-11
 

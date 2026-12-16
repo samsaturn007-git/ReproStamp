@@ -2,7 +2,7 @@
 
 ReproStamp runs the same independently maintained browser tests against two Git commits on the operator's machine. A patch may come from any author. The dashboard, GitHub integration, and AI suggestions build on the verifier. The public demo presents reviewed evidence and a local replay guide. Operators run browser suites locally. GitHub Actions verifies reviewed receipt bundles when the owner publishes an evidence tag.
 
-This plan and the numbered PRDs define the active build sequence. The [original PRD pack](reference/original_prd_pack/README.md) is retained for background and design details.
+This plan and the numbered PRDs define the active build sequence. The original proposal and its checksums are available in Git history. [Original PRD pack](https://github.com/samsaturn007-git/ReproStamp/blob/b5176253337575320b4f2aad725f168fa0bb1d72/docs/reference/original_prd_pack/README.md)
 
 ## Shared implementation decisions
 

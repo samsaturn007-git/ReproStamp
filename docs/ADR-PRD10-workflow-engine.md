@@ -19,7 +19,7 @@ The host was macOS ARM64 with PostgreSQL 18.7, Temporal CLI 1.8.3 with server 1.
 | Crash 2 | PostgreSQL | 1.096 | 10.779 | 18.637 | 19.733 |
 | Crash 2 | Temporal | 1.073 | 12.213 | 19.699 | 20.772 |
 
-Both engines recovered both crashes and accepted one receipt per trial. Retries used the frozen checkout. PostgreSQL recorded the expired lease, and Temporal recorded a heartbeat timeout before activity attempt two. All six receipts independently verified 13 bundled files each. Their inputs, browser build, assertion outcomes, and `VERIFIED` verdict agreed. Each engine resolved a duplicate submission to the original logical job or rejected it. The runner left zero workload containers after the benchmark. [Raw timings and receipt references](../.reprostamp/prd10-20261124-203431/report.json)
+Both engines recovered both crashes and accepted one receipt per trial. Retries used the frozen checkout. PostgreSQL recorded the expired lease, and Temporal recorded a heartbeat timeout before activity attempt two. All six receipts independently verified 13 bundled files each. Their inputs, browser build, assertion outcomes, and `VERIFIED` verdict agreed. Each engine resolved a duplicate submission to the original logical job or rejected it. The runner left zero workload containers after the benchmark. Local report `.reprostamp/prd10-20261124-203431/report.json`.
 
 PostgreSQL reached the retry app in 10.34–10.78 seconds. Temporal reached it in 11.68–12.21 seconds with the configured 10-second heartbeat and the SDK retry policy. The sample exercises crash recovery for one job on one host. It is too small to establish a throughput or reliability advantage, and the production migration would add coordination across workflow state and user-facing evidence.
 

@@ -382,7 +382,7 @@ python3 -m venv .reprostamp/prd10-venv
 
 The benchmark uses an isolated database on the local ReproStamp PostgreSQL service and an ephemeral Temporal dev server on loopback. It only submits the approved checkout fixture. The fresh output directory contains the measured timings, worker logs, PostgreSQL events, Temporal histories, and receipts.
 
-[Product plan](PRODUCT_PLAN.md) · [Original PRD pack](reference/original_prd_pack/README.md)
+[Product plan](PRODUCT_PLAN.md)
 
 ## Refresh the explorer screenshots
 
