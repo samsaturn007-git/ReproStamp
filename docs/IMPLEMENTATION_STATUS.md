@@ -570,3 +570,9 @@ The Pages build shares the explorer with the local Next.js dashboard. It publish
 | `gh run watch 49853415611 --exit-status` and `node tests/receipt_explorer.cjs --pages https://samsaturn007-git.github.io/ReproStamp/` | GitHub verified the samples and deployed successfully. Signed-out Chromium got HTTP 200, decoded the logo and screenshot, downloaded the exact trace, compared receipts, checked clipboard and environment warnings, and tested imports, tamper rejection and layout at 1440, 768, 390 and 320 pixels. No owner API requests were made, including with a run ID in the URL. ZIP imports generated no network requests. |
 
 No outstanding Pages checks. The site displays recorded comparisons. New verification runs still require a local runner.
+
+### Live demo social preview
+
+`npm --prefix dashboard run build:pages` passed and the output PNG matched `docs/images/social-preview.png` byte for byte. The [Pages deployment](https://github.com/samsaturn007-git/ReproStamp/actions/runs/49858815661) passed its receipt checks, dashboard type check and static build.
+
+`python3 .reprostamp/social/verify-pages.py` fetched the [deployed page](https://samsaturn007-git.github.io/ReproStamp/) and PNG with Facebook and Twitter crawler user agents. Both requests returned HTTP 200 for each crawler. Open Graph and large Twitter card metadata referenced the same public 1280 × 640 PNG, and its bytes matched the repository source. No deployment checks remain open. Third-party preview caches were outside this check.
