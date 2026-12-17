@@ -33,6 +33,14 @@ Each browser tried each version twice. All six original discount checks reproduc
 
 [Inspect all 12 attempts for the fix](docs/demo/README.md) · [Compare both pull requests](docs/demo/github-evidence.md) · [Download the reviewed ZIP](https://raw.githubusercontent.com/samsaturn007-git/ReproStamp/f318f09789796f00893a03bdad4b31dcb3ca6fa9/docs/demo/checkout-receipt.zip)
 
+## Trace a verdict in the code
+
+Follow the same checkout case across three boundaries.
+
+1. [Runner](src/reprostamp/runner.py) · Inspect how a browser attempt ends. An interrupted run and a completed test with a failed assertion carry different evidence.
+2. [Verdict](src/reprostamp/verdict.py) · Compare the original and candidate outcomes. A passing candidate is meaningful only when the original reproduced the expected failure.
+3. [Receipt](src/reprostamp/receipt.py) · Follow the evidence into the portable report. The [integrity checks](src/reprostamp/integrity.py) let a reviewer examine the saved files during replay.
+
 ## What the runner writes
 
 | File | What to check |
